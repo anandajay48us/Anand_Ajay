@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anand Ajay — EDI Integration Lead</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --accent: oklch(0.75 0.15 70); }
+  * { box-sizing: border-box; }
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.35; } }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+  body { margin:0; background: oklch(0.16 0.012 255); color: oklch(0.94 0.006 255); font-family:'IBM Plex Sans',sans-serif; }
+  a { color: var(--accent); }
+  a:hover { color: oklch(0.85 0.15 70); }
+  ::selection { background: oklch(0.75 0.15 70 / 0.35); }
+  .mono { font-family:'IBM Plex Mono',monospace; }
+  .display { font-family:'Space Grotesk',sans-serif; }
+  .grid-bg { position:fixed; inset:0; background-image: linear-gradient(oklch(1 0 0 / 0.035) 1px, transparent 1px), linear-gradient(90deg, oklch(1 0 0 / 0.035) 1px, transparent 1px); background-size: 48px 48px; pointer-events:none; z-index:0; }
+  .wrap { position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:0 56px; }
+  nav { position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; padding:20px 56px; background: oklch(0.16 0.012 255 / 0.85); backdrop-filter: blur(10px); border-bottom:1px solid oklch(1 0 0 / 0.08); }
+  nav a { text-decoration:none; color: oklch(0.75 0.01 255); font-size:13px; }
+  nav a:hover { color: var(--accent); }
+  .navlinks { display:flex; gap:32px; }
+  .badge { display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:0.12em; color: oklch(0.72 0.14 150); border:1px solid oklch(0.72 0.14 150 / 0.4); border-radius:999px; padding:6px 14px; margin-bottom:28px; }
+  .dot { width:7px; height:7px; border-radius:50%; background: oklch(0.72 0.14 150); animation: pulse 2s infinite; }
+  .btn-accent { text-decoration:none; background:var(--accent); color: oklch(0.16 0.012 255); padding:12px 22px; border-radius:6px; font-weight:600; font-size:13px; }
+  .btn-outline { text-decoration:none; border:1px solid oklch(1 0 0 / 0.18); color: oklch(0.9 0.006 255); padding:12px 22px; border-radius:6px; font-size:13px; }
+  .section-label { font-size:12px; letter-spacing:0.16em; color: var(--accent); margin-bottom:28px; }
+  .skill-card { background: oklch(0.19 0.013 255); border:1px solid oklch(1 0 0 / 0.07); border-radius:10px; padding:24px; }
+  .chip { font-size:12.5px; color: oklch(0.75 0.01 255); background: oklch(1 0 0 / 0.05); border:1px solid oklch(1 0 0 / 0.08); border-radius:6px; padding:6px 10px; }
+  .artifact-pill { cursor:pointer; display:inline-flex; align-items:center; gap:8px; font-size:12px; letter-spacing:0.1em; color: oklch(0.72 0.14 150); background:none; border:1px solid oklch(0.72 0.14 150 / 0.4); border-radius:999px; padding:8px 16px; font-family:'IBM Plex Mono',monospace; transition: background 0.2s, color 0.2s; }
+  .artifact-pill:hover { background: oklch(0.72 0.14 150 / 0.12); }
+  .modal-overlay { position:fixed; inset:0; background: oklch(0.1 0.01 255 / 0.75); backdrop-filter: blur(4px); z-index:100; display:none; align-items:flex-start; justify-content:center; overflow-y:auto; padding:64px 24px; }
+  .modal-overlay.open { display:flex; }
+  .modal-box { background: oklch(0.18 0.013 255); border:1px solid oklch(1 0 0 / 0.1); border-radius:14px; max-width:820px; width:100%; padding:44px 48px 52px; position:relative; animation: fadeUp 0.35s ease both; }
+  .modal-close { position:absolute; top:20px; right:20px; width:34px; height:34px; border-radius:50%; border:1px solid oklch(1 0 0 / 0.15); background:none; color: oklch(0.85 0.006 255); font-size:16px; cursor:pointer; }
+  .modal-close:hover { background: oklch(1 0 0 / 0.08); }
+  .artifact-h { font-family:'Space Grotesk',sans-serif; font-size:14px; font-weight:600; letter-spacing:0.08em; color: var(--accent); margin:26px 0 8px; text-transform:uppercase; }
+  .artifact-h:first-of-type { margin-top:0; }
+  .artifact-body p { font-size:15px; line-height:1.7; color: oklch(0.82 0.008 255); margin:0 0 12px; }
+  .artifact-body ul { margin:0 0 12px; padding-left:20px; }
+  .artifact-body li { font-size:15px; line-height:1.7; color: oklch(0.82 0.008 255); margin-bottom:6px; }
+  .artifact-divider { border:none; border-top:1px solid oklch(1 0 0 / 0.1); margin:32px 0; }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr !important; }
+    .edu-grid { grid-template-columns: 1fr !important; }
+    .skills-grid { grid-template-columns: 1fr 1fr !important; }
+    nav { padding: 16px 24px; }
+    .wrap { padding: 0 24px; }
+    .navlinks { gap: 16px; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<nav>
+  <div class="mono" style="letter-spacing:0.14em; color: var(--accent);">AA / INTEGRATION.LEAD</div>
+  <div class="navlinks mono">
+    <a href="#value">Value</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="wrap" style="padding-top:96px; padding-bottom:80px; display:grid; grid-template-columns:1.5fr 0.7fr; gap:64px; align-items:center;" data-screen-label="Hero">
+  <div style="animation: fadeUp 0.7s ease both;">
+    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:28px;">
+      <button class="artifact-pill" onclick="openArtifactModal('aiml')"><span class="dot"></span>ARTIFACTS FROM THE AI &amp; ML WORKSHOPS</button>
+      <button class="artifact-pill" onclick="openArtifactModal('early')"><span class="dot"></span>EARLY CAREER ARTIFACTS</button>
+    </div>
+    <h1 class="display" style="font-size:64px; line-height:1.04; font-weight:700; margin:0 0 20px; letter-spacing:-0.02em;">Anand Ajay</h1>
+    <div class="mono" style="font-size:19px; color:var(--accent); margin-bottom:28px;">EDI Integration Lead — B2B &amp; Enterprise Data Exchange</div>
+    <p style="font-size:18px; line-height:1.65; color: oklch(0.8 0.008 255); max-width:640px; margin:0 0 32px;">7 years architecting and running mission-critical B2B/EDI integrations across SAP PO, IBM Sterling, and Seeburger BIS6 — turning fragile trading-partner data exchange into reliable, monitored, self-healing systems.</p>
+    <div style="display:flex; gap:14px; flex-wrap:wrap;">
+      <a href="#" onclick="window.location.href='mai'+'lto:'+'anandajay48'+'@'+'gmail.com'; return false;" class="btn-accent mono"><span class="__cf_email__" data-cfemail="22434c434c464348435b161a62454f434b4e0c414d4f">[email&#160;protected]</span></a>
+      <div class="mono" style="font-size:13px; display:flex; align-items:center; gap:20px; color: oklch(0.72 0.008 255); padding:12px 4px;">
+        <span>609-598-3920</span>
+        <span>Plainsboro, NJ</span>
+      </div>
+    </div>
+  </div>
+  <div style="display:flex; flex-direction:column; align-items:center; gap:16px; animation: fadeUp 0.9s ease both;">
+    <img src="data:image/jpeg;base64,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" alt="Anand Ajay" style="width:220px; height:220px; border-radius:50%; object-fit:cover; border:2px solid oklch(1 0 0 / 0.12);">
+    <div class="mono" style="font-size:11px; letter-spacing:0.1em; color: oklch(0.55 0.01 255); text-align:center;">7 YRS EXPERIENCE · SAP PO / IBM STERLING / SEEBURGER</div>
+  </div>
+</section>
+
+<!-- VALUE PROPOSITION -->
+<section id="value" class="wrap" style="padding-bottom:96px;" data-screen-label="Value Proposition">
+  <div class="mono section-label" style="margin-bottom:14px;">01 / VALUE PROPOSITION</div>
+  <div style="background: oklch(0.20 0.014 255); border:1px solid oklch(1 0 0 / 0.08); border-left:3px solid var(--accent); border-radius:10px; padding:44px 48px;">
+    <p class="display" style="font-size:27px; line-height:1.5; font-weight:500; margin:0; color: oklch(0.96 0.006 255);">
+      "As an EDI Integration Lead with 7 years across SAP PO, IBM Sterling, and Seeburger BIS6, I help enterprises eliminate costly integration failures — cutting incident resolution time, hardening disaster recovery, and automating failure detection — so trading-partner data keeps flowing reliably, on schedule, at scale."
+    </p>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="wrap" style="padding-bottom:96px; display:grid; grid-template-columns:280px 1fr; gap:48px;" data-screen-label="Summary">
+  <div class="mono section-label">02 / SUMMARY</div>
+  <p style="font-size:17px; line-height:1.75; color: oklch(0.82 0.008 255); margin:0; max-width:760px;">
+    EDI Integration Lead with 7 years of experience delivering end-to-end B2B and EDI solutions across SAP PO, IBM Sterling, and Seeburger BIS6 platforms. Strong expertise in EDI standards (X12, EDIFACT, XML), secure integration protocols, and enterprise production support. Proven ability to lead teams, manage high-severity incidents, support disaster recovery, and collaborate cross-functionally to ensure reliable, compliant, and scalable integration solutions. Recognized for a strong ownership mindset, proactive problem-solving, automation initiatives, and consistent delivery of high-impact solutions.
+  </p>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="wrap" style="padding-bottom:96px;" data-screen-label="Experience">
+  <div class="mono section-label">03 / EXPERIENCE</div>
+  <div style="position:relative; padding-left:32px; border-left:2px solid oklch(1 0 0 / 0.1);">
+
+    <div style="position:relative; margin-bottom:52px;">
+      <div style="position:absolute; left:-39px; top:6px; width:14px; height:14px; border-radius:50%; background: oklch(0.16 0.012 255); border:2px solid var(--accent);"></div>
+      <div class="mono" style="font-size:13px; color: oklch(0.6 0.01 255); margin-bottom:6px;">June 2023 — February 2026</div>
+      <h3 class="display" style="font-size:23px; font-weight:600; margin:0 0 4px;">Integration Team Lead</h3>
+      <div style="font-size:15px; color: oklch(0.72 0.01 255); margin-bottom:18px;">Wipro — Kochi, Kerala</div>
+      <div style="display:grid; gap:10px;">
+        <div style="display:flex; gap:10px; font-size:15px; line-height:1.6; color: oklch(0.78 0.008 255);"><span style="color:var(--accent); flex-shrink:0;">—</span><span>Led end-to-end B2B/EDI integrations and production support across SAP PO, IBM Sterling, and Seeburger BIS6 environments</span></div>
+        <div style="display:flex; gap:10px; font-size:15px; line-height:1.6; color: oklch(0.78 0.008 255);"><span style="color:var(--accent); flex-shrink:0;">—</span><span>Managed major incidents and high-priority escalations, ensuring SLA compliance using ServiceNow</span></div>
+        <div style="display:flex; gap:10px; font-size:15px; line-height:1.6; color: oklch(0.78 0.008 255);"><span style="color:var(--accent); flex-shrink:0;">—</span><span>Performed root cause analysis and implemented permanent fixes to reduce recurring EDI failures</span></div>
+        <div style="display:flex; gap:10px; font-size:15px; line-height:1.6; color: oklch(0.78 0.008 255);"><span style="color:var(--accent); flex-shrink:0;">—</span><span>Designed automated EDI failure alerting using Microsoft Power Automate and SharePoint, improving monitoring efficiency</span></div>
+        <div style="display:flex; gap:10px; font-size:15px; line-height:1.6; color: oklch(0.78 0.008 255);"><span style="color:var(--accent); flex-shrink:0;">—</span><span>Played a key role in Disaster Recovery setup and DR drills, validating failover, message replay, and data consistency</span></div>
+        <div style="display:flex; gap:10px; font-size:15px; line-height:1.6; color: oklch(0.78 0.008 255);"><span style="color:var(--accent); flex-shrink:0;">—</span><span>Led daily Scrum meetings and mentored team members, strengthening operational readiness and team alignment</span></div>
+      </div>
+    </div>
+
+    <div style="position:relative; margin-bottom:0;">
+      <div style="position:absolute; left:-39px; top:6px; width:14px; height:14px; border-radius:50%; background: oklch(0.16 0.012 255); border:2px solid var(--accent);"></div>
+      <div class="mono" style="font-size:13px; color: oklch(0.6 0.01 255); margin-bottom:6px;">June 2019 — May 2023</div>
+      <h3 class="display" style="font-size:23px; font-weight:600; margin:0 0 4px;">B2B EDI Consultant</h3>
+      <div style="font-size:15px; color: oklch(0.72 0.01 255); margin-bottom:18px;">Wipro — Kochi, Kerala</div>
+      <div style="display:grid; gap:10px;">
+        <div style="display:flex; gap:10px; font-size:15px; line-height:1.6; color: oklch(0.78 0.008 255);"><span style="color:var(--accent); flex-shrink:0;">—</span><span>Provided L2/L3 production support for EDI, SAP PO, Seeburger BIS6, and IBM Sterling integrations within SLA</span></div>
+        <div style="display:flex; gap:10px; font-size:15px; line-height:1.6; color: oklch(0.78 0.008 255);"><span style="color:var(--accent); flex-shrink:0;">—</span><span>Investigated and resolved inbound/outbound EDI transaction failures, ensuring accurate and timely data exchange</span></div>
+        <div style="display:flex; gap:10px; font-size:15px; line-height:1.6; color: oklch(0.78 0.008 255);"><span style="color:var(--accent); flex-shrink:0;">—</span><span>Managed trading partner onboarding, testing, and support via IBM Sterling VAN</span></div>
+        <div style="display:flex; gap:10px; font-size:15px; line-height:1.6; color: oklch(0.78 0.008 255);"><span style="color:var(--accent); flex-shrink:0;">—</span><span>Configured SAP IDoc partner profiles, ports, and message controls (WE20)</span></div>
+        <div style="display:flex; gap:10px; font-size:15px; line-height:1.6; color: oklch(0.78 0.008 255);"><span style="color:var(--accent); flex-shrink:0;">—</span><span>Administered Seeburger BIS6, including SFTP configuration and SSL certificate renewals</span></div>
+        <div style="display:flex; gap:10px; font-size:15px; line-height:1.6; color: oklch(0.78 0.008 255);"><span style="color:var(--accent); flex-shrink:0;">—</span><span>Supported DR drills and recovery testing to validate business continuity</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="wrap" style="padding-bottom:96px;" data-screen-label="Skills">
+  <div class="mono section-label">04 / CORE SKILLS</div>
+  <div class="skills-grid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:20px;">
+
+    <div class="skill-card">
+      <div class="display" style="font-size:16px; font-weight:600; margin-bottom:14px;">EDI & B2B Integration</div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <span class="chip mono">X12 (810/850/855/856)</span><span class="chip mono">EDIFACT</span><span class="chip mono">XML</span><span class="chip mono">Trading Partner Onboarding</span><span class="chip mono">Data Mapping & Transformation</span><span class="chip mono">EDI Troubleshooting</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="display" style="font-size:16px; font-weight:600; margin-bottom:14px;">Integration Platforms</div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <span class="chip mono">SAP Process Orchestration</span><span class="chip mono">IBM Sterling B2B Integrator</span><span class="chip mono">IBM Sterling VAN</span><span class="chip mono">Seeburger BIS6</span><span class="chip mono">Microsoft Azure</span><span class="chip mono">AppDynamics</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="display" style="font-size:16px; font-weight:600; margin-bottom:14px;">Protocols & Connectivity</div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <span class="chip mono">AS2</span><span class="chip mono">SFTP</span><span class="chip mono">FTP</span><span class="chip mono">VAN</span><span class="chip mono">SSL Certs (DigiCert)</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="display" style="font-size:16px; font-weight:600; margin-bottom:14px;">Production Support & ITSM</div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <span class="chip mono">ServiceNow</span><span class="chip mono">Incident / Problem / Change Mgmt</span><span class="chip mono">Root Cause Analysis</span><span class="chip mono">SLA Management</span><span class="chip mono">24x7 On-Call Support</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="display" style="font-size:16px; font-weight:600; margin-bottom:14px;">Automation & DevOps</div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <span class="chip mono">Power Automate</span><span class="chip mono">Azure DevOps</span><span class="chip mono">Azure Boards</span><span class="chip mono">Jira</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="display" style="font-size:16px; font-weight:600; margin-bottom:14px;">Methodologies & Leadership</div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <span class="chip mono">Agile / Scrum</span><span class="chip mono">Team Leadership & Mentoring</span><span class="chip mono">Stakeholder Communication</span><span class="chip mono">Cross-Functional Collaboration</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION & CERTIFICATIONS -->
+<section id="education" class="wrap edu-grid" style="padding-bottom:96px; display:grid; grid-template-columns:1fr 1fr; gap:56px;" data-screen-label="Education">
+  <div>
+    <div class="mono section-label">05 / EDUCATION</div>
+    <div style="display:grid; gap:24px;">
+      <div>
+        <div class="display" style="font-size:17px; font-weight:600; margin-bottom:4px;">M.S. — Artificial Intelligence</div>
+        <div style="font-size:14px; color: oklch(0.72 0.01 255);">Indiana Wesleyan University</div>
+        <div class="mono" style="font-size:12px; color: oklch(0.55 0.01 255); margin-top:4px;">Expected May 2026</div>
+      </div>
+      <div>
+        <div class="display" style="font-size:17px; font-weight:600; margin-bottom:4px;">M.Tech. in Software Systems</div>
+        <div style="font-size:14px; color: oklch(0.72 0.01 255);">Birla Institute of Technology & Science</div>
+        <div class="mono" style="font-size:12px; color: oklch(0.55 0.01 255); margin-top:4px;">November 2023</div>
+      </div>
+      <div>
+        <div class="display" style="font-size:17px; font-weight:600; margin-bottom:4px;">Bachelor of Computer Application</div>
+        <div style="font-size:14px; color: oklch(0.72 0.01 255);">Marian College</div>
+        <div class="mono" style="font-size:12px; color: oklch(0.55 0.01 255); margin-top:4px;">March 2019</div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="mono section-label">06 / CERTIFICATIONS</div>
+    <div style="display:grid; gap:14px;">
+      <div style="display:flex; gap:10px; align-items:baseline; font-size:15px; color: oklch(0.82 0.008 255);"><span style="color:var(--accent);">▸</span><span>Microsoft Certified: Azure Solutions Architect Expert</span></div>
+      <div style="display:flex; gap:10px; align-items:baseline; font-size:15px; color: oklch(0.82 0.008 255);"><span style="color:var(--accent);">▸</span><span>Microsoft Certified: Azure Administrator Associate</span></div>
+      <div style="display:flex; gap:10px; align-items:baseline; font-size:15px; color: oklch(0.82 0.008 255);"><span style="color:var(--accent);">▸</span><span>Microsoft Certified: AZ-900 Azure Fundamentals</span></div>
+      <div style="display:flex; gap:10px; align-items:baseline; font-size:15px; color: oklch(0.82 0.008 255);"><span style="color:var(--accent);">▸</span><span>Azure DevOps L2</span></div>
+      <div style="display:flex; gap:10px; align-items:baseline; font-size:15px; color: oklch(0.82 0.008 255);"><span style="color:var(--accent);">▸</span><span>Udemy Agile Enterprise Coach — Scrum Master Certification</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="wrap" style="padding:56px 56px 80px; border-top:1px solid oklch(1 0 0 / 0.08); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px;" data-screen-label="Contact">
+  <div>
+    <div class="display" style="font-size:24px; font-weight:600; margin-bottom:8px;">Let's talk integration.</div>
+    <div style="font-size:15px; color: oklch(0.68 0.01 255);">Anand Ajay · Plainsboro, NJ 08536</div>
+  </div>
+  <div style="display:flex; gap:14px;">
+    <a href="#" onclick="window.location.href='mai'+'lto:'+'anandajay48'+'@'+'gmail.com'; return false;" class="btn-accent mono">Email</a>
+    <a href="tel:6095983920" class="btn-outline mono">609-598-3920</a>
+  </div>
+</section>
+
+<!-- ARTIFACT MODAL: AI & ML -->
+<div class="modal-overlay" id="modal-aiml">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeArtifactModal('aiml')">✕</button>
+    <div class="mono section-label" style="margin-bottom:6px;">ARTIFACTS FROM THE AI &amp; ML WORKSHOPS</div>
+    <h2 class="display" style="font-size:26px; font-weight:700; margin:0 0 24px;">Artifact 1 — AI &amp; ML Residency Workshop</h2>
+    <div class="artifact-body">
+      <p style="font-size:16px; font-weight:600; color:oklch(0.94 0.006 255);">Team Collaboration and Leadership Development Through Group Discussions and Assignments in the First AI &amp; ML Residency Workshop</p>
+
+      <div class="artifact-h">Introduction</div>
+      <p>This is the first in a series of five artifacts documenting my learning journey through the AI &amp; ML residency workshops. This artifact focuses on the first residency workshop, during which our team participated in a series of group discussions (GDs) on different topics and worked together on multiple collaborative assignments.</p>
+      <p>What made this experience meaningful was not just the content we discussed, but how the process itself brought out qualities in me and my teammates. I began to recognize and use my own leadership abilities, learned how to give and receive constructive feedback, and experienced first-hand how a great team can accomplish far more than any individual could alone.</p>
+
+      <div class="artifact-h">Description</div>
+      <p>Our group participated in several structured GDs covering AI, teamwork, and problem-solving, alongside two major group assignments:</p>
+      <ul>
+        <li><strong>AI Timelines:</strong> researched and consolidated a complete timeline of key events, milestones, and breakthroughs in the history of AI.</li>
+        <li><strong>Second Assignment:</strong> a set of 4 documents — the AI Lab document, a research document on GPUs and their role in AI/ML, a description of AI's brainstorming process in our own words, and supporting documentation tying the pieces together.</li>
+      </ul>
+
+      <div class="artifact-h">Objective</div>
+      <ul>
+        <li>Reflect on how group discussions helped me recognize and develop my own leadership qualities.</li>
+        <li>Capture how our team built a healthy, respectful, productive working environment.</li>
+        <li>Document the process of giving and receiving constructive feedback in a diverse team.</li>
+        <li>Show how differing perspectives strengthened our final deliverables.</li>
+        <li>Record the collaborative process behind the AI Timelines and four-document assignments.</li>
+      </ul>
+
+      <div class="artifact-h">Process</div>
+      <ul>
+        <li>Open discussions to understand the topic before responding or judging.</li>
+        <li>Listening and mapping perspectives — treating differences as inputs, not obstacles.</li>
+        <li>Identifying my own leadership role by organizing ideas and ensuring quieter voices were heard.</li>
+        <li>Constructive feedback loops focused on ideas, not individuals.</li>
+        <li>Task distribution based on strengths for the AI Timelines assignment.</li>
+        <li>Deep collaboration across the four documents, reviewing and refining each other's drafts.</li>
+        <li>Final consolidation and group review before submission.</li>
+      </ul>
+
+      <div class="artifact-h">Tools &amp; Technologies</div>
+      <p>Google Scholar and official AI research blogs (OpenAI, DeepMind, Anthropic, NVIDIA) for research; AI tools used responsibly to explore and describe AI's brainstorming process.</p>
+
+      <div class="artifact-h">Value Proposition</div>
+      <p><strong>Unique Value:</strong> Discovering inner leadership through the GDs, building a constructive feedback culture, proving a pleasant atmosphere directly improves output quality, and showing diverse opinions strengthen deliverables.</p>
+      <p><strong>Relevance:</strong> AI/ML work is rarely solo — consolidating different viewpoints mirrors how AI teams integrate research, data, and business goals. The GPU research deepened understanding of AI's hardware foundation, and describing AI's brainstorming process sharpened critical thinking essential to building and evaluating AI systems responsibly.</p>
+
+      <div class="artifact-h">Key Takeaways</div>
+      <ul>
+        <li>Leadership can look like listening and organizing, not just leading from the front.</li>
+        <li>A respectful team atmosphere strongly predicts a good final product.</li>
+        <li>Constructive feedback is a skill that, once mastered, makes everything else easier.</li>
+        <li>Diverse perspectives are ingredients that make output richer, not obstacles.</li>
+        <li>Great teamwork multiplies effort beyond what any individual could produce alone.</li>
+      </ul>
+
+      <div class="artifact-h">Looking Ahead</div>
+      <p>This artifact marks the beginning of a five-part series capturing my journey through the AI &amp; ML residency workshops. The leadership, collaboration, and communication skills developed here form a foundation for the more technical and applied learnings to come — deeper explorations into AI concepts, machine learning practices, project work, and practical application. Together, the five artifacts will form a complete picture of both the human and technical growth achieved throughout the program.</p>
+
+      <div class="artifact-h">References</div>
+      <ul>
+        <li>NVIDIA Developer Blog — GPUs and the Rise of Deep Learning.</li>
+        <li>OpenAI, DeepMind, and Anthropic public research blogs (reference for the AI Timelines).</li>
+        <li>Group notes, discussion outputs, and shared documents from the first AI &amp; ML residency workshop team.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ARTIFACT MODAL: EARLY CAREER -->
+<div class="modal-overlay" id="modal-early">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeArtifactModal('early')">✕</button>
+    <div class="mono section-label" style="margin-bottom:6px;">EARLY CAREER ARTIFACTS</div>
+
+    <h2 class="display" style="font-size:24px; font-weight:700; margin:0 0 20px;">Disaster Recovery (DR) Activity for a Business-Critical SAP Application</h2>
+    <div class="artifact-body">
+      <div class="artifact-h">Introduction</div>
+      <p>As part of my role in technical support and maintenance of a business-critical enterprise application, I was entrusted with planning and executing the DR activity — validating the organization's ability to switch application and database operations from the Primary Data Center to a geographically separate DR site in the event of a disaster.</p>
+
+      <div class="artifact-h">Description</div>
+      <p>The application carried a strict Recovery Time Objective (RTO) requiring restoration within a few hours of a declared disaster. My responsibility included the technical execution of the failover — coordinating cutover of application and database services from Primary to DR servers — first validated on Development, then executed on the larger, more complex Production environment.</p>
+
+      <div class="artifact-h">Process &amp; Challenges</div>
+      <ul>
+        <li>Coordinated with SAP PO Support, Cloud Operations, Application Development, and DNS teams to define roles, timelines, and dependencies.</li>
+        <li>Executed the DR failover on Development as a successful proof of concept.</li>
+        <li><strong>SAP Channel Conflict:</strong> separate Primary/DR channels caused message failures — resolved by reconfiguring to a single unified channel that routed correctly to whichever server was active.</li>
+        <li><strong>Disk Tier Limitations:</strong> Production's larger data volume exposed an I/O bottleneck — resolved by upgrading to a premium storage tier.</li>
+        <li>Carefully reconfigured application-to-database connectivity post-cutover, then verified availability and data continuity, obtaining client sign-off.</li>
+      </ul>
+
+      <div class="artifact-h">Tools &amp; Technologies</div>
+      <p>SAP Process Orchestration, SAP Communication Channels, Application/Database Server Administration, Cloud Storage Management, DNS Configuration.</p>
+
+      <div class="artifact-h">Value Proposition</div>
+      <p><strong>Unique Value:</strong> Independently troubleshooting production-scale issues that didn't surface in lower environments, including designing a lasting fix for the SAP channel conflict with subject matter experts, while owning a high-pressure, cross-team activity.</p>
+      <p><strong>Relevance:</strong> Directly applicable to infrastructure resilience, cross-team technical coordination, SAP administration, and production support under strict RTO commitments.</p>
+
+      <div class="artifact-h">References</div>
+      <p>Internal DR Activity Execution Records (Client Project Documentation).</p>
+    </div>
+
+    <hr class="artifact-divider">
+
+    <h2 class="display" style="font-size:24px; font-weight:700; margin:0 0 20px;">SSL Certificate Migration: Self-Signed to Commercial CA</h2>
+    <div class="artifact-body">
+      <div class="artifact-h">Introduction</div>
+      <p>The business-critical application I supported was originally secured with a self-signed SSL certificate, introducing trust and security concerns for an internet/browser-facing application. I was assigned to lead migration to a certificate from a trusted commercial CA — a task new to me at the time.</p>
+
+      <div class="artifact-h">Description</div>
+      <p>Self-signed certificates lack external CA validation, creating browser trust warnings, exposure to man-in-the-middle/spoofing risks, and operational overhead. I independently procured the certificate through DigiCert and led coordination for deploying it across the Production landscape, including the Web Application Firewall (WAF) and backend Application servers.</p>
+
+      <div class="artifact-h">Process &amp; Challenges</div>
+      <ul>
+        <li>Procured the certificate via the DigiCert portal, issued within a few days.</li>
+        <li>Validated the certificate on Development, running an upgraded application version, without issues.</li>
+        <li><strong>Risk:</strong> Production ran an outdated, unpatched version prone to instability during changes.</li>
+        <li><strong>Mitigation:</strong> pre-imported the certificate chain and scheduled the cutover for a low-traffic weekend maintenance window.</li>
+        <li>Coordinated activation with the Server Maintenance team updating the WAF and Application servers in parallel.</li>
+        <li><strong>Post-update outage:</strong> the application became inaccessible via browser after the cert update; the Application Development team's backend restart didn't resolve it — I performed a restart of the internal application services myself, which fixed the issue.</li>
+      </ul>
+
+      <div class="artifact-h">Tools &amp; Technologies</div>
+      <p>DigiCert (Commercial CA) portal, SSL/TLS Certificate Management, Web Application Firewall, Application Server Administration, cross-functional coordination with Server Maintenance and Application Development teams.</p>
+
+      <div class="artifact-h">Value Proposition</div>
+      <p><strong>Unique Value:</strong> Taking ownership of an unfamiliar technical task end-to-end with minimal prior experience, paired with sound risk management — planning around an unstable Production version and staying engaged through live troubleshooting until fully resolved.</p>
+      <p><strong>Relevance:</strong> A common, critical security remediation directly relevant to application security, SSL/TLS lifecycle management, production change management, and time-boxed incident troubleshooting.</p>
+
+      <div class="artifact-h">References</div>
+      <p>Internal Change Request / Maintenance Window Documentation for the Certificate Migration.</p>
+    </div>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  function openArtifactModal(id) {
+    document.getElementById('modal-' + id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeArtifactModal(id) {
+    document.getElementById('modal-' + id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.modal-overlay').forEach(function(overlay) {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) overlay.classList.remove('open'), document.body.style.overflow = '';
+    });
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.open').forEach(function(o){ o.classList.remove('open'); });
+  });
+</script>
+
+</body>
+</html>
